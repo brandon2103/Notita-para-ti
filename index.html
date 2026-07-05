@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notita para Ti</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Screen 1: Click Me Violin -->
+    <div id="screen-initial" class="screen active">
+        <div class="initial-container">
+            <svg viewBox="0 0 600 300" class="initial-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- The interactive violin sticker illustration -->
+                <g id="violin-btn" class="violin-shape">
+                    <!-- Background Circle -->
+                    <circle class="violin-bg-circle" cx="180" cy="150" r="75" />
+                    
+                    <!-- Decorative Stars / Sparkles -->
+                    <!-- Left Stars -->
+                    <path class="violin-deco-star" d="M 95 110 L 97 113 L 100 113 L 98 115.5 L 99 118.5 L 95 117 L 91 118.5 L 92 115.5 L 90 113 L 93 113 Z" />
+                    <circle class="violin-deco-dot" cx="95" cy="135" r="2.5" />
+                    <!-- Right Stars -->
+                    <path class="violin-deco-star" d="M 265 170 L 267 173 L 270 173 L 268 175.5 L 269 178.5 L 265 177 L 261 178.5 L 262 175.5 L 260 173 L 263 173 Z" />
+                    <circle class="violin-deco-dot" cx="260" cy="155" r="2" />
+                    <path class="violin-deco-star" d="M 252 195 L 253.5 198 L 256.5 198 L 254.5 200.5 L 255.5 203.5 L 252 202 L 248.5 203.5 L 249.5 200.5 L 247.5 198 L 250.5 198 Z" />
+
+                    <!-- Rotated Group for Violin and Bow (parallel angles) -->
+                    <!-- Center of rotation is 180, 150 -->
+                    <g transform="translate(180, 150) rotate(32)">
+                        <!-- THE BOW (Drawn behind the violin) -->
+                        <!-- Bow stick backing (thick dark outline) -->
+                        <line x1="-36" y1="-95" x2="-36" y2="105" stroke="#1d2030" stroke-width="8" stroke-linecap="round" />
+                        <!-- Bow stick wood -->
+                        <line x1="-36" y1="-95" x2="-36" y2="105" stroke="#e89255" stroke-width="4" stroke-linecap="round" />
+                        <!-- Bow hair -->
+                        <line x1="-30" y1="-85" x2="-30" y2="95" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                        <!-- Bow frog -->
+                        <rect x="-40" y="85" width="8" height="12" rx="1" fill="#4a4d6b" stroke="#1d2030" stroke-width="2" />
+
+                        <!-- THE VIOLIN -->
+                        <!-- Body Outline Backing (thick stroke) -->
+                        <path d="M 0 0 C 15 0, 35 5, 35 25 C 35 40, 24 42, 24 50 C 24 55, 30 60, 42 70 C 47 80, 42 105, 0 110 C -42 105, -47 80, -42 70 C -30 60, -24 55, -24 50 C -24 42, -35 40, -35 25 C -35 5, -15 0, 0 0 Z" fill="#1d2030" />
+                        <!-- Body Color Fill -->
+                        <path class="violin-body-fill" d="M 0 2 C 14 2, 33 7, 33 25 C 33 39, 22 41, 22 50 C 22 54, 28 59, 40 69 C 44 79, 39 103, 0 108 C -39 103, -44 79, -40 69 C -28 59, -22 54, -22 50 C -22 41, -33 39, -33 25 C -33 7, -14 2, 0 2 Z" fill="#e89255" />
+                        
+                        <!-- Neck & Fingerboard -->
+                        <!-- Neck backing -->
+                        <path d="M -5 0 L -5 -60 L 5 -60 L 5 0 Z" fill="#1d2030" />
+                        <!-- Fingerboard overlay -->
+                        <path d="M -4 -60 L -4 45 L 4 45 L 4 -60 Z" fill="#4a4d6b" stroke="#1d2030" stroke-width="2.5" />
+                        
+                        <!-- Pegbox and Scroll -->
+                        <path d="M -6 -60 L -6 -82 C -6 -90, 6 -90, 6 -82 L 6 -60 Z" fill="#4a4d6b" stroke="#1d2030" stroke-width="2.5" />
+                        <circle cx="0" cy="-84" r="5" fill="#4a4d6b" stroke="#1d2030" stroke-width="2.5" />
+                        <!-- Pegs -->
+                        <line x1="-6" y1="-66" x2="-13" y2="-66" stroke="#1d2030" stroke-width="3" stroke-linecap="round" />
+                        <line x1="-6" y1="-74" x2="-13" y2="-74" stroke="#1d2030" stroke-width="3" stroke-linecap="round" />
+                        <line x1="6" y1="-66" x2="13" y2="-66" stroke="#1d2030" stroke-width="3" stroke-linecap="round" />
+                        <line x1="6" y1="-74" x2="13" y2="-74" stroke="#1d2030" stroke-width="3" stroke-linecap="round" />
+                        
+                        <!-- F-holes -->
+                        <path d="M -14 38 C -19 43, -19 61, -12 66 M -16 52 L -11 52" fill="none" stroke="#1d2030" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M 14 38 C 19 43, 19 61, 12 66 M 16 52 L 11 52" fill="none" stroke="#1d2030" stroke-width="2.5" stroke-linecap="round" />
+                        
+                        <!-- Bridge -->
+                        <path d="M -8 63 L 8 63 L 6 67 L -6 67 Z" fill="#ffffff" stroke="#1d2030" stroke-width="2.5" />
+                        
+                        <!-- Tailpiece -->
+                        <path d="M -7 98 L 7 98 L 4 73 L -4 73 Z" fill="#4a4d6b" stroke="#1d2030" stroke-width="2.5" />
+                        
+                        <!-- Strings -->
+                        <line x1="-2" y1="-60" x2="-2" y2="73" stroke="#ffffff" stroke-width="0.8" opacity="0.9" />
+                        <line x1="-0.7" y1="-60" x2="-0.7" y2="73" stroke="#ffffff" stroke-width="0.8" opacity="0.9" />
+                        <line x1="0.7" y1="-60" x2="0.7" y2="73" stroke="#ffffff" stroke-width="0.8" opacity="0.9" />
+                        <line x1="2" y1="-60" x2="2" y2="73" stroke="#ffffff" stroke-width="0.8" opacity="0.9" />
+                        
+                        <!-- Highlights (white marks) -->
+                        <path d="M -24 16 A 15 15 0 0 1 -18 7" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M -28 92 A 25 25 0 0 1 -32 78" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+                    </g>
+                    
+                    <!-- Floating Red Heart (Not rotated, sits above the violin) -->
+                    <g transform="translate(182, 115)">
+                        <!-- Heart backing outline -->
+                        <path d="M 0 -6 C 0 -6, -9 -15, -15 -6 C -20 0, 0 14, 0 14 C 0 14, 20 0, 15 -6 C 9 -15, 0 -6, 0 -6 Z" fill="#1d2030" />
+                        <!-- Heart red fill -->
+                        <path d="M 0 -4 C 0 -4, -7 -12, -12 -5 C -16 0, 0 11, 0 11 C 0 11, 16 0, 12 -5 C 7 -12, 0 -4, 0 -4 Z" fill="#e63946" />
+                    </g>
+                </g>
+                
+                <!-- The lead line starting from the violin -->
+                <path id="lead-line" class="lead-line" d="M 260 160 L 290 185 L 480 185" />
+                
+                <!-- Text elements -->
+                <text x="300" y="168" class="click-text click-text-title">Click me :)</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Screen 2: Drawing Card -->
+    <div id="screen-letter" class="screen">
+        <div class="canvas-container">
+            <canvas id="particle-canvas"></canvas>
+        </div>
+        
+        <div class="letter-container">
+            <!-- SVG that handles all the hand-drawn note animations -->
+            <svg id="letter-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- Rough edge filter to give a handmade, sketchy look to vector lines -->
+                <defs>
+                    <filter id="rough-edge" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                </defs>
+
+                <!-- Group for the entire sticky note assembly, rotated slightly counter-clockwise -->
+                <g id="note-assembly" class="hidden-element">
+                    
+                    <!-- 1. The Sticky Note Paper (Fill layer) -->
+                    <!-- d represents a slightly irregular square for hand-drawn look -->
+                    <path id="note-paper-fill" class="note-paper-fill" filter="url(#rough-edge)"
+                          d="M 150 150 C 250 148, 350 152, 450 150 C 453 250, 447 350, 450 450 C 350 452, 250 448, 150 450 C 147 350, 153 250, 150 150 Z" />
+
+                    <!-- 2. The Sticky Note Paper (Sketchy outline layers - drawn sequentially) -->
+                    <path id="note-paper-outline-1" class="note-paper-outline" filter="url(#rough-edge)"
+                          d="M 150 150 C 250 147, 350 151, 450 150 C 452 250, 448 350, 450 450 C 350 453, 250 449, 150 450 C 148 350, 152 250, 150 150" />
+                    
+                    <path id="note-paper-outline-2" class="note-paper-outline double-outline" filter="url(#rough-edge)"
+                          d="M 149 152 C 249 149, 349 153, 448 151 C 451 251, 449 349, 449 448 C 351 450, 251 447, 151 449 C 149 349, 151 251, 149 152" />
+
+                    <!-- 3. The Blue Washi Tape (Crosses the top-right corner of the note) -->
+                    <g id="washi-tape-group" class="hidden-element" transform="translate(380, 110) rotate(35)">
+                        <!-- Tape Fill -->
+                        <path id="tape-fill" class="tape-fill" filter="url(#rough-edge)"
+                              d="M 0 8 L 4 0 L 8 8 L 12 0 L 16 8 L 100 8 L 104 0 L 108 8 L 112 0 L 116 8 L 116 28 L 112 36 L 108 28 L 104 36 L 100 28 L 16 28 L 12 36 L 8 28 L 4 36 L 0 28 Z" />
+                        <!-- Tape Outline -->
+                        <path id="tape-outline" class="tape-outline" filter="url(#rough-edge)"
+                              d="M 0 8 L 4 0 L 8 8 L 12 0 L 16 8 L 100 8 L 104 0 L 108 8 L 112 0 L 116 8 L 116 28 L 112 36 L 108 28 L 104 36 L 100 28 L 16 28 L 12 36 L 8 28 L 4 36 L 0 28 Z" />
+                    </g>
+
+                    <!-- 4. Handwritten Text Content (Revealed letter by letter via JS) -->
+                    <!-- We structure it into lines and characters for maximum control -->
+                    <g id="note-text-group" class="note-text-group">
+                        <!-- Line 1: Notita para -->
+                        <text x="300" y="235" class="handwritten-line" id="line-1" text-anchor="middle"></text>
+                        
+                        <!-- Line 2: Heart Icon + recordarte -->
+                        <!-- The small heart is drawn as a path for custom animation -->
+                        <g id="text-heart-group" class="hidden-element">
+                            <path id="text-heart" class="text-heart" d="M 205 278 C 205 272, 197 263, 189 272 C 180 281, 198 295, 205 301 C 212 295, 230 281, 221 272 C 213 263, 205 272, 205 278 Z" />
+                        </g>
+                        <text x="312" y="285" class="handwritten-line" id="line-2" text-anchor="middle"></text>
+                        
+                        <!-- Line 3: lo bella -->
+                        <text x="300" y="335" class="handwritten-line" id="line-3" text-anchor="middle"></text>
+                        
+                        <!-- Line 4: que eres -->
+                        <text x="270" y="385" class="handwritten-line" id="line-4" text-anchor="middle"></text>
+                        
+                        <!-- The Paw Print (Drawn in the bottom-right corner) -->
+                        <g id="paw-print" class="paw-print hidden-element" filter="url(#rough-edge)">
+                            <!-- Pad -->
+                            <path class="paw-part paw-pad" d="M 370 395 C 362 395, 355 402, 365 412 C 372 419, 388 419, 395 412 C 405 402, 398 395, 390 395 C 385 395, 375 395, 370 395 Z" />
+                            <!-- Toes -->
+                            <ellipse class="paw-part paw-toe" cx="356" cy="388" rx="5" ry="7" transform="rotate(-30 356 388)" />
+                            <ellipse class="paw-part paw-toe" cx="370" cy="377" rx="5" ry="8" transform="rotate(-10 370 377)" />
+                            <ellipse class="paw-part paw-toe" cx="390" cy="377" rx="5" ry="8" transform="rotate(10 390 377)" />
+                            <ellipse class="paw-part paw-toe" cx="404" cy="388" rx="5" ry="7" transform="rotate(30 404 388)" />
+                        </g>
+                    </g>
+                </g>
+
+                <!-- Group for the SECOND sticky note assembly, initially hidden -->
+                <g id="note-assembly-2" class="hidden-element">
+                    <!-- Note Paper Fill (lavender-mauve, expanded to 380x380) -->
+                    <path id="note-paper-fill-2" class="note-paper-fill-2" filter="url(#rough-edge)"
+                          d="M 110 110 C 230 108, 370 112, 490 110 C 493 230, 487 370, 490 490 C 370 492, 230 488, 110 490 C 107 370, 113 230, 110 110 Z" />
+
+                    <!-- Note Paper Outlines (expanded) -->
+                    <path id="note-paper-outline-2-1" class="note-paper-outline" filter="url(#rough-edge)"
+                          d="M 110 110 C 230 107, 370 111, 490 110 C 492 230, 488 370, 490 490 C 370 493, 230 489, 110 490 C 108 370, 112 230, 110 110" />
+                    <path id="note-paper-outline-2-2" class="note-paper-outline double-outline" filter="url(#rough-edge)"
+                          d="M 109 112 C 229 109, 369 113, 488 111 C 491 231, 489 369, 489 488 C 369 490, 229 487, 109 489 C 107 369, 111 229, 109 112" />
+
+                    <!-- Washi Tape 2 (Mint green, shifted to fit expanded corner) -->
+                    <g id="washi-tape-group-2" class="hidden-element" transform="translate(420, 70) rotate(35)">
+                        <path id="tape-fill-2" class="tape-fill-2" filter="url(#rough-edge)"
+                              d="M 0 8 L 4 0 L 8 8 L 12 0 L 16 8 L 100 8 L 104 0 L 108 8 L 112 0 L 116 8 L 116 28 L 112 36 L 108 28 L 104 36 L 100 28 L 16 28 L 12 36 L 8 28 L 4 36 L 0 28 Z" />
+                        <path id="tape-outline-2" class="tape-outline" filter="url(#rough-edge)"
+                              d="M 0 8 L 4 0 L 8 8 L 12 0 L 16 8 L 100 8 L 104 0 L 108 8 L 112 0 L 116 8 L 116 28 L 112 36 L 108 28 L 104 36 L 100 28 L 16 28 L 12 36 L 8 28 L 4 36 L 0 28 Z" />
+                    </g>
+
+                    <!-- Text Content for Note 2 -->
+                    <g id="note-text-group-2" class="note-text-group">
+                        <text x="300" y="205" class="handwritten-line-2" id="line-2-1" text-anchor="middle"></text>
+                        <text x="300" y="233" class="handwritten-line-2" id="line-2-2" text-anchor="middle"></text>
+                        <text x="300" y="261" class="handwritten-line-2" id="line-2-3" text-anchor="middle"></text>
+                        <text x="300" y="289" class="handwritten-line-2" id="line-2-4" text-anchor="middle"></text>
+                        <text x="300" y="317" class="handwritten-line-2" id="line-2-5" text-anchor="middle"></text>
+                        <text x="300" y="345" class="handwritten-line-2" id="line-2-6" text-anchor="middle"></text>
+                    </g>
+
+                    <!-- Teddy Bear & Heart Balloon Illustration (adjusted to larger canvas) -->
+                    <g id="bear-illustration" class="hidden-element">
+                        <!-- String -->
+                        <path id="bear-string" class="sketch-line" d="M 306 453 C 290 456, 275 440, 250 408" />
+                        
+                        <!-- Balloon Knot -->
+                        <path id="balloon-knot" class="sketch-line" d="M 250 408 L 247 411 L 253 411 Z" fill="none" />
+
+                        <!-- Balloon Scribble Shading (hatching) -->
+                        <path id="balloon-shading" class="sketch-line shading-line" d="M 236 376 L 246 396 M 241 373 L 252 399 M 247 370 L 257 401 M 252 370 L 262 399 M 257 372 L 266 394 M 261 375 L 268 388 M 234 380 L 244 395" />
+
+                        <!-- Balloon Outline -->
+                        <path id="balloon-outline" class="sketch-line" d="M 250 382 C 250 378, 240 364, 232 372 C 224 380, 242 398, 250 405 C 258 398, 276 380, 268 372 C 260 364, 250 378, 250 382 Z" fill="none" />
+
+                        <!-- Bear head & ears (refined to look exactly like the cute cartoon bear in ima2.jpeg) -->
+                        <!-- Left Ear: Outer line -->
+                        <path id="bear-left-ear" class="sketch-line" d="M 305 423 C 301 418, 303 411, 311 416" fill="none" />
+                        <!-- Right Ear: Outer line -->
+                        <path id="bear-right-ear" class="sketch-line" d="M 335 423 C 339 418, 337 411, 329 416" fill="none" />
+                        
+                        <!-- Head: Flatter and wider oval, exactly like Rilakkuma -->
+                        <ellipse id="bear-head" class="sketch-line" cx="320" cy="430" rx="17" ry="11.5" fill="none" />
+                        
+                        <!-- Snout: Cute horizontal oval -->
+                        <ellipse id="bear-snout" class="sketch-line" cx="320" cy="433.5" rx="3.2" ry="2.2" fill="none" />
+                        <!-- Mouth: Cute simple inverted V-shape connected to nose -->
+                        <path id="bear-mouth" class="sketch-line" d="M 320 432.8 L 320 434 M 320 434 L 318.5 435 M 320 434 L 321.5 435" fill="none" />
+                        
+                        <!-- Cheeks: two tiny vertical blush lines as in image.png -->
+                        <path id="bear-cheeks" class="sketch-line" d="M 309 431 L 309 433 M 331 431 L 331 433" />
+
+                        <!-- Eyes, Nose & Inner Ears (Fade-in filled parts) -->
+                        <circle id="bear-left-ear-inner" class="bear-fill-part" cx="307" cy="417" r="2.2" />
+                        <circle id="bear-right-ear-inner" class="bear-fill-part" cx="333" cy="417" r="2.2" />
+                        <!-- Eyes are spaced wide apart and positioned lower -->
+                        <circle id="bear-eye-left" class="bear-fill-part" cx="311.5" cy="429" r="1.4" />
+                        <circle id="bear-eye-right" class="bear-fill-part" cx="328.5" cy="429" r="1.4" />
+                        <!-- Nose is a tiny oval dot at the top of the snout -->
+                        <ellipse id="bear-nose" class="bear-fill-part" cx="320" cy="432.2" rx="1.0" ry="0.6" />
+
+                        <!-- Body & Limbs -->
+                        <path id="bear-body" class="sketch-line" d="M 311 441 C 307 448, 307 464, 320 464 C 333 464, 333 448, 329 441" fill="none" />
+                        <!-- Left Arm (Holding string) -->
+                        <path id="bear-left-arm" class="sketch-line" d="M 309 447 C 303 447, 301 454, 306 454 C 311 454, 311 447, 309 447" fill="none" />
+                        <!-- Right Arm -->
+                        <path id="bear-right-arm" class="sketch-line" d="M 331 447 C 337 447, 339 454, 334 454 C 329 454, 329 447, 331 447" fill="none" />
+                        <!-- Feet (Round cartoon feet) -->
+                        <path id="bear-left-foot" class="sketch-line" d="M 311 464 C 306 464, 306 471, 311 471 C 316 471, 316 464, 311 464 Z" fill="none" />
+                        <path id="bear-right-foot" class="sketch-line" d="M 329 464 C 324 464, 324 471, 329 471 C 334 471, 334 464, 329 464 Z" fill="none" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+        
+        <!-- Button to go to the second note -->
+        <div id="btn-container" class="btn-container">
+            <button id="btn-next" class="btn-next">Siguiente &rarr;</button>
+        </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>

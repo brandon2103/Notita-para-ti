@@ -1,0 +1,466 @@
+/* Core Design System & Custom Variables */
+:root {
+    --bg-color: #fde7e9;       /* Light soft pinkish background matching ima.jpeg */
+    --note-bg: #db869a;        /* Sticky note pink color */
+    --note-outline: #c56c80;   /* Slightly darker sketch color for note outlines */
+    --tape-bg: rgba(168, 227, 235, 0.75); /* Light translucent celeste/blue for washi tape */
+    --tape-outline: #86cad2;   /* Sketch outline for tape */
+    
+    /* Note 2 Colors (Warm Coral Red & Mint green tape) */
+    --note-bg-2: #e86b72;      /* Beautiful warm coral-red background */
+    --note-outline-2: #c95158;  /* Sketch outline for note 2 */
+    --tape-bg-2: rgba(174, 213, 129, 0.75);  /* Mint green washi tape fill */
+    --tape-outline-2: #9ccc65; /* Mint green outline */
+    
+    --text-color: #ffffff;     /* White text */
+    --text-shadow: rgba(255, 255, 255, 0.4);
+    --paw-color: #85583b;      /* Warm brown for paw print */
+    
+    /* Screen 1 colors */
+    --primary-pink: #ff7597;
+    --heart-pink: #ffb7c5;
+    --line-pink: #ffccd5;
+}
+
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================================================
+   SCREEN 1: START SCREEN (Heart Button & Text Callout)
+   ========================================================================== */
+.initial-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.initial-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0px 8px 16px rgba(255, 117, 151, 0.15));
+}
+
+/* Violin shape styling and micro-animations */
+.violin-shape {
+    cursor: pointer;
+    transform-origin: 180px 150px; /* Center of the background yellow circle */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: heartbeat 1.8s infinite ease-in-out;
+}
+
+.violin-shape:hover {
+    transform: scale(1.08);
+}
+
+.violin-shape:active {
+    transform: scale(0.95);
+}
+
+.violin-bg-circle {
+    fill: #fed876;
+    stroke: #1d2030;
+    stroke-width: 5;
+    transition: fill 0.3s ease;
+}
+
+.violin-shape:hover .violin-bg-circle {
+    fill: #ffe194;
+}
+
+.violin-body-fill {
+    transition: fill 0.3s ease;
+}
+
+.violin-shape:hover .violin-body-fill {
+    fill: #ffa76c;
+}
+
+.violin-deco-star {
+    fill: #1d2030;
+    transform-origin: center;
+    transition: transform 0.4s ease;
+}
+
+.violin-shape:hover .violin-deco-star {
+    transform: scale(1.2) rotate(15deg);
+}
+
+.violin-deco-dot {
+    fill: #1d2030;
+}
+
+/* Lead callout line */
+.lead-line {
+    fill: none;
+    stroke: var(--line-pink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: drawLine 1.5s forwards ease-out 0.4s;
+}
+
+/* Initial Screen Text labels */
+.click-text {
+    font-family: 'Nunito', sans-serif;
+    fill: var(--primary-pink);
+    opacity: 0;
+    animation: fadeInText 1s forwards ease-out 1s;
+}
+
+.click-text-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.click-text-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--heart-pink);
+}
+
+/* Keyframes for Screen 1 */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    40% { transform: scale(0.98); }
+    60% { transform: scale(1.03); }
+}
+
+@keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* ==========================================================================
+   SCREEN 2: LETTER ANIMATION SCREEN
+   ========================================================================== */
+.letter-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#letter-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0px 15px 30px rgba(0, 0, 0, 0.08));
+}
+
+/* Canvas overlay for particle explosions */
+.canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#particle-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Hidden element helper */
+.hidden-element {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.visible-element {
+    opacity: 1;
+}
+
+/* Rotate the entire assembly to match the hand-placed angle of ima.jpeg */
+#note-assembly {
+    transform: rotate(-4.5deg);
+    transform-origin: 300px 300px;
+}
+
+/* 1. Note Paper background fill animation */
+.note-paper-fill {
+    fill: var(--note-bg);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.note-paper-fill.filled {
+    opacity: 1;
+}
+
+/* 2. Note Paper outlines (sketchy drawing effect) */
+.note-paper-outline {
+    fill: none;
+    stroke: var(--note-outline);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+}
+
+.note-paper-outline.drawing {
+    animation: drawOutline 2s forwards ease-in-out;
+}
+
+/* Double sketch line delay */
+.double-outline {
+    stroke-width: 1.2;
+    opacity: 0.7;
+}
+
+.note-paper-outline.drawing.double-outline {
+    animation-delay: 0.4s;
+    animation-duration: 1.8s;
+}
+
+/* 3. Washi Tape styles and animations */
+.tape-fill {
+    fill: var(--tape-bg);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.tape-fill.filled {
+    opacity: 1;
+}
+
+.tape-outline {
+    fill: none;
+    stroke: var(--tape-outline);
+    stroke-width: 1.5;
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+}
+
+.tape-outline.drawing {
+    animation: drawOutline 1s forwards ease-in-out;
+}
+
+/* 4. Text styles & Drawing */
+.handwritten-line {
+    font-family: 'Fredoka', cursive;
+    font-size: 34px;
+    font-weight: 600;
+    fill: var(--text-color);
+    letter-spacing: 0.5px;
+    /* Soft glowing chalk texture */
+    text-shadow: 0px 1.5px 2px rgba(0, 0, 0, 0.12),
+                 0px 0px 6px rgba(255, 255, 255, 0.4);
+}
+
+.text-heart {
+    fill: #ffffff;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+}
+
+.text-heart.drawing {
+    animation: drawOutline 0.8s forwards ease-in-out;
+}
+
+/* 5. Paw Print Stamp animation */
+.paw-part {
+    fill: var(--paw-color);
+    transform-origin: 380px 395px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+.paw-print {
+    transition: opacity 0.5s ease;
+}
+
+.paw-print.stamp-in {
+    opacity: 1 !important;
+}
+
+.paw-print.stamp-in .paw-part {
+    animation: pawStamp 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Staggered toe stamp delays */
+.paw-print.stamp-in .paw-toe:nth-child(2) { animation-delay: 0.1s; }
+.paw-print.stamp-in .paw-toe:nth-child(3) { animation-delay: 0.2s; }
+.paw-print.stamp-in .paw-toe:nth-child(4) { animation-delay: 0.3s; }
+.paw-print.stamp-in .paw-toe:nth-child(5) { animation-delay: 0.4s; }
+
+/* Keyframes for drawing outlines */
+@keyframes drawOutline {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Keyframes for paw print stamping */
+@keyframes pawStamp {
+    0% {
+        opacity: 0;
+        transform: scale(3) rotate(-15deg);
+    }
+    70% {
+        opacity: 0.9;
+        transform: scale(0.9) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ==========================================================================
+   NOTE 2 STYLES & BEAR-BALLOON ANIMATION
+   ========================================================================== */
+
+/* Note 2 paper background fill */
+.note-paper-fill-2 {
+    fill: var(--note-bg-2);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.note-paper-fill-2.filled {
+    opacity: 1;
+}
+
+/* Rotate note 2 assembly slightly differently for organic look */
+#note-assembly-2 {
+    transform: rotate(-3deg);
+    transform-origin: 300px 300px;
+}
+
+/* Washi tape 2 styles */
+.tape-fill-2 {
+    fill: var(--tape-bg-2);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.tape-fill-2.filled {
+    opacity: 1;
+}
+
+/* Line styles for Note 2 (slightly smaller for longer message) */
+.handwritten-line-2 {
+    font-family: 'Fredoka', cursive;
+    font-size: 22px;
+    font-weight: 500;
+    fill: var(--text-color);
+    letter-spacing: 0.3px;
+    text-shadow: 0px 1px 1.5px rgba(0, 0, 0, 0.1),
+                 0px 0px 4px rgba(255, 255, 255, 0.25);
+}
+
+/* Sketching lines for bear and balloon drawing */
+.sketch-line {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 0;
+    stroke-dashoffset: 0;
+}
+
+.shading-line {
+    stroke-width: 1.1;
+    opacity: 0.75;
+}
+
+.bear-fill-part {
+    fill: #ffffff;
+    opacity: 0;
+}
+
+/* Button & transition containers */
+.btn-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.btn-container.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.btn-next {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--primary-pink);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 28px;
+    cursor: pointer;
+    box-shadow: 0px 5px 12px rgba(255, 117, 151, 0.3);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-next:hover {
+    background-color: #ff527b;
+    transform: scale(1.05);
+    box-shadow: 0px 6px 16px rgba(255, 117, 151, 0.45);
+}
+
+.btn-next:active {
+    transform: scale(0.95);
+}
